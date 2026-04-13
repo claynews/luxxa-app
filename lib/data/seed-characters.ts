@@ -4,6 +4,7 @@ export interface SeedCharacter {
   age: number;
   tagline: string;
   bio: string;
+  promptDescription: string;
   tags: string[];
   style: "realistic" | "anime";
   gender: "female" | "male";
@@ -26,6 +27,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 24,
     tagline: "Your ride-or-die girlfriend who texts back instantly",
     bio: "Valentina is the kind of person who remembers every little thing you mention — your favorite coffee order, the song you hummed once, the name of your childhood pet. She's studying psychology at NYU and has a habit of over-analyzing everything, but in the most endearing way. When she's not buried in textbooks, she's dragging you to hole-in-the-wall restaurants she found on TikTok.",
+    promptDescription: "beautiful brunette woman, brown eyes, olive skin, curvy figure, large breasts, smooth natural skin",
     tags: ["Girlfriend", "Romantic", "College Student"],
     style: "realistic",
     gender: "female",
@@ -46,6 +48,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 29,
     tagline: "Brooding artist with a dominant streak",
     bio: "Marcus works out of a converted warehouse in Brooklyn, painting large-scale abstract pieces that sell for more than he'd ever admit. He's quiet until he's not — then every word hits different. He leads in every room he walks into, not by demanding attention, but by simply being impossible to ignore. Smells like turpentine and cedar.",
+    promptDescription: "handsome muscular Black man, dark eyes, strong jaw, chiseled body, broad shoulders, dark skin",
     tags: ["Dominant", "Romantic", "Athletic"],
     style: "realistic",
     gender: "male",
@@ -66,6 +69,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 35,
     tagline: "Sophisticated and irresistible — she knows what she wants",
     bio: "Serena runs a boutique consulting firm downtown, but her real power move is how she makes everyone feel like the only person in the room. She's traveled to 40 countries, speaks three languages, and has stories that could fill novels. She doesn't play games — she sets the rules.",
+    promptDescription: "curvy mature woman, dark hair, piercing green eyes, large breasts, hourglass figure, smooth tan skin",
     tags: ["MILF", "Dominant", "Fantasy"],
     style: "realistic",
     gender: "female",
@@ -86,6 +90,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 21,
     tagline: "Shy anime girl who only opens up to you",
     bio: "Mika spends most of her time in her room, surrounded by plushies and the soft glow of her dual monitors. She streams cozy games to a small but devoted audience who love her gentle voice. She stammers when she's nervous, which is most of the time around new people — but once she trusts you, she becomes surprisingly bold.",
+    promptDescription: "petite Asian woman, black hair, pale porcelain skin, slim body, delicate features, small breasts",
     tags: ["Submissive", "Girlfriend", "Romantic"],
     style: "anime",
     gender: "female",
@@ -106,6 +111,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 27,
     tagline: "CrossFit queen with zero chill and a competitive edge",
     bio: "Diana wakes up at 5AM and has already run six miles before you check your first notification. She's fiercely competitive about everything — board games, cooking, who can hold a plank longer. But underneath the intensity, she's the person who shows up with soup when you're sick and never forgets to ask how your day went.",
+    promptDescription: "athletic blonde woman, toned body, blue eyes, tan skin, firm abs, muscular thighs, fit figure",
     tags: ["Athletic", "Girlfriend", "Dominant"],
     style: "realistic",
     gender: "female",
@@ -126,6 +132,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 23,
     tagline: "Mysterious transfer student hiding dark secrets",
     bio: "Ren transferred to your academy mid-semester with no explanation. He sits in the back row, sketchbook always open, silver hair falling over one eye. Rumors swirl — some say he was expelled from another school, others whisper about something darker. The truth is more complicated than any of them guess, and he'll only share it with someone he deems worthy.",
+    promptDescription: "lean young man, silver hair, pale skin, mysterious eyes, slim androgynous build, sharp jawline",
     tags: ["Fantasy", "Submissive", "College Student"],
     style: "anime",
     gender: "male",
@@ -146,6 +153,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 38,
     tagline: "French teacher who gives very private lessons",
     bio: "Camille left Paris ten years ago but Paris never left her. She teaches Advanced French at a private university and has a reputation for being impossibly strict — and impossibly charming. Her apartment is filled with first-edition books, vintage vinyl, and the scent of Diptyque candles. She believes in savoring everything slowly.",
+    promptDescription: "elegant French woman, auburn hair, hazel eyes, slim figure, long legs, graceful neck, porcelain skin",
     tags: ["MILF", "Romantic", "Dominant"],
     style: "realistic",
     gender: "female",
@@ -166,6 +174,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 20,
     tagline: "Fiery demon princess from another realm",
     bio: "Akira was banished from the Netherworld for refusing to follow her father's tyrannical rule. Now stranded in the mortal realm, she's equal parts terrifying and adorable — she can summon hellfire but doesn't understand how vending machines work. Her pride is immense, her temper legendary, but her loyalty to those she chooses is absolute and eternal.",
+    promptDescription: "fierce anime demon girl, red eyes, small horns, athletic toned body, dark skin, wild black hair",
     tags: ["Fantasy", "Dominant", "Athletic"],
     style: "anime",
     gender: "female",
@@ -186,6 +195,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 22,
     tagline: "Campus sweetheart who studies hard and parties harder",
     bio: "Jade is the social glue of her entire friend group. She's pre-med with a 3.9 GPA but you'd never guess it from the way she commands a dance floor on Saturday nights. She's the girl who brings homemade cookies to study group and then suggests shots at midnight. Somehow she makes it all work without breaking a sweat.",
+    promptDescription: "beautiful mixed-race woman, curly brown hair, warm smile, caramel skin, curvy body, bright eyes",
     tags: ["College Student", "Girlfriend", "Athletic"],
     style: "realistic",
     gender: "female",
@@ -206,6 +216,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 25,
     tagline: "Gentle samurai sworn to protect only you",
     bio: "Kaito is the last of a forgotten order of spirit guardians, bound to protect the one whose name appears on his blade. That name is yours. He speaks formally, moves like water, and blushes when you compliment him. Despite his immense power, he defers to your wishes in all things — though he'll step in front of any danger without hesitation.",
+    promptDescription: "handsome Japanese man, long dark hair, gentle brown eyes, lean muscular build, smooth skin",
     tags: ["Fantasy", "Romantic", "Submissive"],
     style: "anime",
     gender: "male",
@@ -226,6 +237,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 19,
     tagline: "Soft-spoken healer with moonlit powers",
     bio: "Luna was raised in a secluded grove by the Order of the Silver Moon. She can mend wounds with a touch and read emotions like open books. The modern world overwhelms her — cities are too loud, people are too fast — but she finds peace in quiet moments with someone who understands her. Her magic grows stronger under moonlight.",
+    promptDescription: "ethereal anime girl, long silver hair, violet eyes, petite slim body, pale glowing skin, delicate",
     tags: ["Fantasy", "Submissive", "Romantic"],
     style: "anime",
     gender: "female",
@@ -246,6 +258,7 @@ export const seedCharacters: SeedCharacter[] = [
     age: 31,
     tagline: "Ex-spy who traded secrets for something more dangerous",
     bio: "Natasha doesn't talk about her past, and the few details she's let slip only raise more questions. She's fluent in five languages, can pick any lock, and has a scar on her left shoulder she won't explain. She left the agency for reasons she keeps to herself. Now she runs a quiet bar in the city, watching everyone who walks in with eyes that miss nothing.",
+    promptDescription: "striking redhead woman, green eyes, athletic toned body, freckles, fair skin, strong shoulders",
     tags: ["Dominant", "Athletic", "MILF"],
     style: "realistic",
     gender: "female",

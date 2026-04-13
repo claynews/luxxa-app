@@ -18,6 +18,7 @@ export default function PresetSelector({
 }: PresetSelectorProps) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [showToast, setShowToast] = useState(false);
 
   const categories = getPresetCategories(presets);
 
@@ -30,8 +31,13 @@ export default function PresetSelector({
 
   const gridCols = columns === 2 ? "grid-cols-2" : "grid-cols-3";
 
+  function handlePremiumClick() {
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 2000);
+  }
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 relative">
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
@@ -63,17 +69,19 @@ export default function PresetSelector({
 
       {/* Grid */}
       <div className={`grid ${gridCols} gap-2.5`}>
-        {/* Premium cards */}
+        {/* Custom — premium */}
         <button
-          disabled
-          className="flex flex-col items-center justify-center gap-1.5 aspect-square rounded-card border border-dashed border-gold/30 bg-gold/[0.03] opacity-60 cursor-not-allowed"
+          onClick={handlePremiumClick}
+          className="flex flex-col items-center justify-center gap-1.5 aspect-square rounded-card border border-dashed border-gold/30 bg-gold/[0.03] hover:bg-gold/[0.06] transition-colors cursor-pointer"
         >
           <Diamond className="w-5 h-5 text-gold" />
           <span className="text-[11px] font-medium text-gold">Custom</span>
         </button>
+
+        {/* Create Preset — premium */}
         <button
-          disabled
-          className="flex flex-col items-center justify-center gap-1.5 aspect-square rounded-card border border-dashed border-gold/30 bg-gold/[0.03] opacity-60 cursor-not-allowed"
+          onClick={handlePremiumClick}
+          className="flex flex-col items-center justify-center gap-1.5 aspect-square rounded-card border border-dashed border-gold/30 bg-gold/[0.03] hover:bg-gold/[0.06] transition-colors cursor-pointer"
         >
           <Diamond className="w-5 h-5 text-gold" />
           <span className="text-[11px] font-medium text-gold text-center leading-tight px-1">
@@ -95,6 +103,13 @@ export default function PresetSelector({
           </button>
         ))}
       </div>
+
+      {/* Premium toast */}
+      {showToast && (
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-button bg-surface border border-gold/20 text-sm text-gold shadow-lg animate-fade-in">
+          Premium feature — upgrade to unlock
+        </div>
+      )}
     </div>
   );
 }

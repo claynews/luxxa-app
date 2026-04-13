@@ -1,7 +1,8 @@
 import { NextRequest } from "next/server";
-import { getCharacterById } from "@/lib/data/seed-characters";
+import { getCharacter } from "@/lib/characters";
 import { buildSystemPrompt } from "@/lib/openrouter/chat";
-import type { ChatMessage } from "@/lib/openrouter/chat";
+import type { OpenRouterMessage } from "@/lib/openrouter/chat";
+import type { ChatSettings } from "@/lib/data/chat-store";
 
 const PRIMARY_MODEL = "deepseek/deepseek-chat";
 const FALLBACK_MODEL = "meta-llama/llama-3.1-8b-instruct:free";
@@ -9,7 +10,7 @@ const FALLBACK_MODEL = "meta-llama/llama-3.1-8b-instruct:free";
 async function callOpenRouter(
   apiKey: string,
   model: string,
-  messages: ChatMessage[]
+  messages: OpenRouterMessage[]
 ) {
   return fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
@@ -39,12 +40,15 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { characterId, messages } = body as {
+  const { characterId, messages, settings, characterData } = body as {
     characterId: string;
-    messages: ChatMessage[];
+    messages: OpenRouterMessage[];
+    settings?: ChatSettings;
+    characterData?: import("@/lib/characters").Character;
   };
 
-  const character = getCharacterById(characterId);
+  // Try official characters first, then accept client-sent custom character data
+  const character = getCharacter(characterId) ?? characterData;
   if (!character) {
     return new Response(
       JSON.stringify({ error: "Character not found" }),
@@ -52,37 +56,26 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const systemPrompt = buildSystemPrompt(character);
-  const openRouterMessages: ChatMessage[] = [
+  const systemPrompt = buildSystemPrompt(character, settings);
+  const openRouterMessages: OpenRouterMessage[] = [
     { role: "system", content: systemPrompt },
     ...messages,
   ];
 
-  // Try primary model
   let response = await callOpenRouter(apiKey, PRIMARY_MODEL, openRouterMessages);
 
-  // If rate limited, fall back to free model
   if (response.status === 429) {
     response = await callOpenRouter(apiKey, FALLBACK_MODEL, openRouterMessages);
   }
 
   if (!response.ok) {
-    const isRateLimit = response.status === 429;
-    const errorMessage = isRateLimit
-      ? "Taking a breather — try again in a moment"
-      : "Something went wrong with the AI service";
-
     return new Response(
-      JSON.stringify({ error: errorMessage }),
+      JSON.stringify({ error: response.status === 429 ? "Taking a breather — try again in a moment" : "AI service error" }),
       { status: response.status, headers: { "Content-Type": "application/json" } }
     );
   }
 
   return new Response(response.body, {
-    headers: {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache",
-      Connection: "keep-alive",
-    },
+    headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" },
   });
 }
